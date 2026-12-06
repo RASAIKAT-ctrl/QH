@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizHub | General Knowledge</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body><main class="app">
+<header><a class="brand" href="#"><b>Q</b> Quiz<span>Hub</span></a><small>GENERAL KNOWLEDGE CHALLENGE</small></header>
+<section id="intro" class="intro">
+<p class="eyebrow">30 QUESTIONS · 6 SECTORS</p><h1>How much do<br><em>you know?</em></h1>
+<p class="lead">Answer 30 general knowledge questions across six sectors. At the end, see your score and exactly how many answers were incorrect in each sector.</p>
+<div class="stats"><div><b>30</b><small>Questions</small></div><div><b>06</b><small>Sectors</small></div><div><b>01</b><small>Point each</small></div></div>
+<button id="start" class="primary">Start quiz →</button></section>
+<section id="quiz" class="hidden">
+<div class="quizhead"><div><p class="eyebrow">QUIZ IN PROGRESS</p><h2 id="sector"></h2></div><div class="counter"><b id="number">1</b> / 30</div></div>
+<div class="track"><div id="progress"></div></div>
+<article class="question-card"><div class="meta"><span id="tag"></span><span id="answered">0 answered</span></div><h3 id="question"></h3><div id="options" class="options"></div></article>
+<div class="footer"><p id="feedback">Choose one answer to continue.</p><button id="next" class="primary" disabled>Next question →</button></div>
+</section>
+<section id="results" class="hidden">
+<div class="result-head"><p class="eyebrow">QUIZ COMPLETED</p><h2>Your results</h2><p>Here is your performance across all six sectors.</p></div>
+<div class="overview"><div class="score"><div><b id="score">0</b><span> / 30</span></div><small id="percent">0% correct</small></div>
+<div class="totals"><p>🟢 Correct answers <b id="correct">0</b></p><p>🔴 Incorrect answers <b id="incorrect">0</b></p><p>⚪ Not answered <b id="unanswered">0</b></p></div></div>
+<div class="section-title"><div><p class="eyebrow">SECTOR-WISE REPORT</p><h3>Performance by sector</h3></div><small>5 questions per sector</small></div>
+<div id="breakdown" class="breakdown"></div>
+<div class="section-title"><div><p class="eyebrow">LEARN FROM YOUR ANSWERS</p><h3>Incorrect answer review</h3></div><small id="wrong-label">0 incorrect</small></div>
+<div id="review" class="review"></div>
+<button id="restart" class="primary restart">Try again ↻</button>
+</section>
+<footer>QUIZHUB · FRONTEND GENERAL KNOWLEDGE PROJECT</footer>
+</main></body></html>
