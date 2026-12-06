@@ -1,0 +1,71 @@
+const questions = [
+{sector:"Science",q:"Which planet is known as the Red Planet?",o:["Venus","Mars","Jupiter","Mercury"],a:"Mars"},
+{sector:"Science",q:"What is the chemical formula for water?",o:["CO₂","O₂","H₂O","NaCl"],a:"H₂O"},
+{sector:"Science",q:"Which gas do plants absorb during photosynthesis?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:"Carbon dioxide"},
+{sector:"Science",q:"What is the approximate speed of light in a vacuum?",o:["300,000 km/s","30,000 km/s","3,000 km/s","3,000,000 km/s"],a:"300,000 km/s"},
+{sector:"Science",q:"Which organ pumps blood around the human body?",o:["Lungs","Brain","Kidneys","Heart"],a:"Heart"},
+
+{sector:"Geography",q:"What is the largest ocean on Earth?",o:["Atlantic","Indian","Pacific","Arctic"],a:"Pacific"},
+{sector:"Geography",q:"What is the capital of Japan?",o:["Kyoto","Tokyo","Osaka","Hiroshima"],a:"Tokyo"},
+{sector:"Geography",q:"The Sahara Desert is mainly located on which continent?",o:["Asia","South America","Africa","Australia"],a:"Africa"},
+{sector:"Geography",q:"Mount Everest is part of which mountain range?",o:["Andes","Alps","Rockies","Himalayas"],a:"Himalayas"},
+{sector:"Geography",q:"Istanbul is a major city in which country?",o:["Greece","Türkiye","Egypt","Spain"],a:"Türkiye"},
+
+{sector:"History",q:"In which year did World War II end?",o:["1939","1942","1945","1950"],a:"1945"},
+{sector:"History",q:"Which ancient civilization built the pyramids at Giza?",o:["Romans","Ancient Egyptians","Greeks","Persians"],a:"Ancient Egyptians"},
+{sector:"History",q:"Who was the first person to walk on the Moon?",o:["Yuri Gagarin","Buzz Aldrin","Neil Armstrong","Michael Collins"],a:"Neil Armstrong"},
+{sector:"History",q:"The Renaissance began in which country?",o:["France","Italy","Germany","Portugal"],a:"Italy"},
+{sector:"History",q:"Which wall fell in 1989, symbolizing the end of Europe's Cold War division?",o:["Great Wall","Hadrian's Wall","Berlin Wall","Western Wall"],a:"Berlin Wall"},
+
+{sector:"Technology",q:"What does CPU stand for?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],a:"Central Processing Unit"},
+{sector:"Technology",q:"Which language is used to structure web pages?",o:["HTML","SQL","Python","C"],a:"HTML"},
+{sector:"Technology",q:"What does URL stand for?",o:["Universal Reading Link","Uniform Resource Locator","United Reference List","User Route Location"],a:"Uniform Resource Locator"},
+{sector:"Technology",q:"Which company develops the Windows operating system?",o:["Apple","IBM","Microsoft","Google"],a:"Microsoft"},
+{sector:"Technology",q:"Which component allows a computer to connect to Wi-Fi?",o:["Scanner","Network adapter","Projector","Plotter"],a:"Network adapter"},
+
+{sector:"Sports",q:"How many players from one football team start on the field?",o:["9","10","11","12"],a:"11"},
+{sector:"Sports",q:"In which sport is the term 'love' used for a score of zero?",o:["Cricket","Tennis","Basketball","Hockey"],a:"Tennis"},
+{sector:"Sports",q:"How many rings are in the Olympic symbol?",o:["4","5","6","7"],a:"5"},
+{sector:"Sports",q:"Which country hosted the 2016 Summer Olympics?",o:["China","United Kingdom","Brazil","Japan"],a:"Brazil"},
+{sector:"Sports",q:"How many balls are in a standard international cricket over?",o:["4","5","6","8"],a:"6"},
+
+{sector:"General Knowledge",q:"What is the currency of Bangladesh?",o:["Rupee","Taka","Riyal","Ringgit"],a:"Taka"},
+{sector:"General Knowledge",q:"What is the official language of Brazil?",o:["Spanish","French","Portuguese","Italian"],a:"Portuguese"},
+{sector:"General Knowledge",q:"How many days are in a leap year?",o:["364","365","366","367"],a:"366"},
+{sector:"General Knowledge",q:"Which instrument measures temperature?",o:["Barometer","Thermometer","Hygrometer","Anemometer"],a:"Thermometer"},
+{sector:"General Knowledge",q:"What is the largest mammal in the world?",o:["African elephant","Giraffe","Blue whale","Hippopotamus"],a:"Blue whale"}
+];
+
+const $ = id => document.getElementById(id);
+let index=0, selected=null, answers=[];
+function start(){index=0;selected=null;answers=[];$("intro").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");render();window.scrollTo({top:0,behavior:"smooth"});}
+function render(){
+ const item=questions[index];selected=null;
+ $("number").textContent=index+1;$("sector").textContent=item.sector;$("tag").textContent=item.sector.toUpperCase();$("question").textContent=item.q;
+ $("answered").textContent=answers.length+" answered";$("progress").style.width=(index/questions.length*100)+"%";
+ $("feedback").textContent="Choose one answer to continue.";$("next").disabled=true;
+ $("next").textContent=index===questions.length-1?"Finish quiz ✓":"Next question →";$("options").innerHTML="";
+ item.o.forEach((choice,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=choice;b.onclick=()=>choose(choice,b);$("options").appendChild(b);});
+}
+function choose(choice,button){
+ if(selected!==null)return;selected=choice;const item=questions[index],ok=choice===item.a;
+ answers.push({sector:item.sector,q:item.q,selected:choice,correct:item.a,ok});
+ [...$("options").children].forEach(b=>{b.disabled=true; if(b.querySelector("span:last-child").textContent===item.a)b.classList.add("correct");});
+ if(!ok)button.classList.add("wrong");
+ $("feedback").textContent=ok?"Correct answer! Well done.":"Incorrect. Correct answer: "+item.a;
+ $("answered").textContent=answers.length+" answered";$("next").disabled=false;
+}
+function next(){if(selected===null)return;if(index<questions.length-1){index++;render();}else results();}
+function results(){
+ $("quiz").classList.add("hidden");$("results").classList.remove("hidden");
+ const correct=answers.filter(x=>x.ok).length,wrong=answers.filter(x=>!x.ok).length,unanswered=questions.length-answers.length,pct=Math.round(correct/questions.length*100);
+ $("score").textContent=correct;$("percent").textContent=pct+"% correct";$("correct").textContent=correct;$("incorrect").textContent=wrong;$("unanswered").textContent=unanswered;$("score").parentElement.parentElement.style.setProperty("--angle",pct+"%");$("wrong-label").textContent=wrong+" incorrect";
+ const sectors=[...new Set(questions.map(x=>x.sector))];$("breakdown").innerHTML="";
+ sectors.forEach(s=>{const total=questions.filter(x=>x.sector===s).length,rows=answers.filter(x=>x.sector===s),c=rows.filter(x=>x.ok).length,w=rows.filter(x=>!x.ok).length,u=total-rows.length;
+ const card=document.createElement("article");card.className="sector-card";card.innerHTML=`<div class="sector-top"><strong></strong><span>${c}/${total} correct</span></div><div class="counts"><span>Correct: <b>${c}</b></span><span>Incorrect: <b>${w}</b></span><span>Unanswered: <b>${u}</b></span></div><div class="mini-track"><div style="width:${c/total*100}%"></div></div>`;card.querySelector("strong").textContent=s;$("breakdown").appendChild(card);});
+ $("review").innerHTML="";const mistakes=answers.filter(x=>!x.ok);
+ if(!mistakes.length){$("review").innerHTML='<div class="perfect">Excellent! Every question you answered was correct.</div>';}
+ mistakes.forEach((x,i)=>{const el=document.createElement("article");el.className="review-item";const small=document.createElement("small");small.textContent=x.sector.toUpperCase()+" · INCORRECT";const h=document.createElement("h4");h.textContent=(i+1)+". "+x.q;const p1=document.createElement("p"),p2=document.createElement("p");p1.textContent="Your answer: ";const b1=document.createElement("strong");b1.textContent=x.selected;p1.append(b1);p2.textContent="Correct answer: ";const b2=document.createElement("strong");b2.textContent=x.correct;p2.append(b2);el.append(small,h,p1,p2);$("review").appendChild(el);});
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("start").onclick=start;$("next").onclick=next;$("restart").onclick=start;
